@@ -17,6 +17,7 @@
     "all": "npm run format && npm run lint"
   },
   "dependencies": {
+    "@radix-ui/react-label": "^2.1.8",
     "@radix-ui/react-slot": "^1.2.4",
     "@tailwindcss/vite": "^4.1.17",
     "@tauri-apps/api": "^2",
