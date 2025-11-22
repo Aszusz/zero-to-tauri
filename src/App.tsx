@@ -1,6 +1,7 @@
 import { useState } from "react";
 import reactLogo from "./assets/react.svg";
 import { invoke } from "@tauri-apps/api/core";
+import { Button } from "./components/ui/button";
 
 function App() {
   const [greetMsg, setGreetMsg] = useState("");
@@ -54,12 +55,12 @@ function App() {
           placeholder="Enter a name..."
           className="rounded border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none"
         />
-        <button
+        <Button
           type="submit"
           className="rounded bg-blue-500 px-6 py-2 text-white hover:bg-blue-600"
         >
           Greet
-        </button>
+        </Button>
       </form>
 
       {greetMsg && <p className="text-lg font-medium">{greetMsg}</p>}
