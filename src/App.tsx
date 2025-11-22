@@ -1,36 +1,48 @@
 import { useState } from "react";
 import reactLogo from "./assets/react.svg";
 import { invoke } from "@tauri-apps/api/core";
-import "./App.css";
 
 function App() {
   const [greetMsg, setGreetMsg] = useState("");
   const [name, setName] = useState("");
 
   async function greet() {
-    // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
     setGreetMsg(await invoke("greet", { name }));
   }
 
   return (
-    <main className="container">
-      <h1>Welcome to Tauri + React</h1>
+    <main className="flex min-h-screen flex-col items-center justify-center gap-8 p-8">
+      <h1 className="text-4xl font-bold">Welcome to Tauri + React</h1>
 
-      <div className="row">
-        <a href="https://vite.dev" target="_blank">
-          <img src="/vite.svg" className="logo vite" alt="Vite logo" />
+      <div className="flex gap-8">
+        <a href="https://vite.dev" target="_blank" rel="noreferrer">
+          <img
+            src="/vite.svg"
+            className="h-24 w-24 hover:drop-shadow-[0_0_2em_#646cffaa]"
+            alt="Vite logo"
+          />
         </a>
-        <a href="https://tauri.app" target="_blank">
-          <img src="/tauri.svg" className="logo tauri" alt="Tauri logo" />
+        <a href="https://tauri.app" target="_blank" rel="noreferrer">
+          <img
+            src="/tauri.svg"
+            className="h-24 w-24 hover:drop-shadow-[0_0_2em_#24c8dbaa]"
+            alt="Tauri logo"
+          />
         </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
+        <a href="https://react.dev" target="_blank" rel="noreferrer">
+          <img
+            src={reactLogo}
+            className="h-24 w-24 animate-spin hover:drop-shadow-[0_0_2em_#61dafbaa]"
+            alt="React logo"
+            style={{ animationDuration: "20s" }}
+          />
         </a>
       </div>
-      <p>Click on the Tauri, Vite, and React logos to learn more.</p>
+
+      <p className="text-gray-600">Click on the Tauri, Vite, and React logos to learn more.</p>
 
       <form
-        className="row"
+        className="flex gap-2"
         onSubmit={(e) => {
           e.preventDefault();
           greet();
@@ -40,10 +52,17 @@ function App() {
           id="greet-input"
           onChange={(e) => setName(e.currentTarget.value)}
           placeholder="Enter a name..."
+          className="rounded border border-gray-300 px-4 py-2 focus:border-blue-500 focus:outline-none"
         />
-        <button type="submit">Greet</button>
+        <button
+          type="submit"
+          className="rounded bg-blue-500 px-6 py-2 text-white hover:bg-blue-600"
+        >
+          Greet
+        </button>
       </form>
-      <p>{greetMsg}</p>
+
+      {greetMsg && <p className="text-lg font-medium">{greetMsg}</p>}
     </main>
   );
 }
