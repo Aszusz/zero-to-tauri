@@ -27,7 +27,7 @@ function App() {
     <main className="bg-background flex min-h-screen justify-center p-8 pt-16">
       <div className="flex w-full max-w-md flex-col gap-4">
         <div className="space-y-1 text-center">
-          <h1 className="text-2xl font-semibold tracking-tight">Tauri Demo</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">Zero To Tauri</h1>
           <p className="text-muted-foreground text-sm">
             Shadcn theme adapts to your OS preferences
           </p>
@@ -61,9 +61,7 @@ function App() {
             <Button type="submit" className="w-full" onClick={greet}>
               Greet
             </Button>
-            <p className="text-muted-foreground min-h-5 text-center text-sm">
-              {greetMsg}
-            </p>
+            <p className="text-muted-foreground min-h-5 text-center text-sm">{greetMsg}</p>
           </CardFooter>
         </Card>
       </div>

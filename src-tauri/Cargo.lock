@@ -2757,17 +2757,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "quickspell"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "tauri",
- "tauri-build",
- "tauri-plugin-opener",
-]
-
-[[package]]
 name = "quote"
 version = "1.0.42"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5107,6 +5096,17 @@ dependencies = [
  "static_assertions",
  "winnow 0.7.13",
  "zvariant",
+]
+
+[[package]]
+name = "zero-to-tauri"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-opener",
 ]
 
 [[package]]
